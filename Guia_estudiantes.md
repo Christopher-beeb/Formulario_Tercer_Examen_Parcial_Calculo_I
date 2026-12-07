@@ -44,30 +44,6 @@ Utiliza preferentemente los entornos ya definidos en el preámbulo del documento
 
 * **Fórmulas matemáticas:** Es recomendable utilizar `\( ... \)` para matemáticas en línea y `\[ ... \]` para ecuaciones centradas. En la medida de lo posible evita el uso de `$ ... $` y `$$ ... $$`.
 
-### C. Redacción matemática
-
-* **Cuantificadores anticipados:** Declara siempre los conjuntos y cuantificadores *antes* de escribir la desigualdad o ecuación.
-
-  * *Incorrecto:* `\(f(x) > 0\) para todo \(x\in\vecper{\delta}{a}\).`
-
-  * *Correcto:* `Para todo \(x\in\vecper{\delta}{a}\) se cumple que \(f(x) > 0\).`
-
-* **Conclusiones explícitas:** En las propiedades de límites, incluye tanto la expresión con el operador $\lim$ como el valor resultante (por ejemplo: `\lim_{x\to a}(f+g)(x)=\lim_{x\to a}f(x)+\lim_{x\to a}g(x)=L_1+L_2`).
-
-* **Ancho de columna:** Verifica en el PDF compilado que tus ecuaciones largas no se salgan del margen de la columna.
-
-### Ejemplo de bloque bien redactado
-
-```latex
-\begin{teo}[límite de una suma]
-  Sean \(a,L_1,L_2\in\R\), \(r>0\) y \(f,g:\vecper{r}{a}\to\R\).
-  Si \(\displaystyle\lim_{x\to a}f(x)=L_1\) y \(\displaystyle\lim_{x\to a}g(x)=L_2\), entonces
-  \[
-    \lim_{x\to a}(f+g)(x)=\lim_{x\to a}f(x)+\lim_{x\to a}g(x)=L_1+L_2.
-  \]
-\end{teo}
-```
-
 ## 3. Paso a paso para enviar tu contribución (sin instalar nada)
 
 Todo el proceso se realiza directamente desde tu navegador web en GitHub:
