@@ -16,7 +16,7 @@ jobs:
       - name: Compilar PDF con LaTeX
         uses: xu-cheng/latex-action@v3
         with:
-          root_file: main.tex
+          root_file: Formulario_Tercer_Parcial_Calculo_I.tex
 
       - name: Subir PDF generado como artefacto
         uses: actions/upload-artifact@v4
