@@ -4,7 +4,7 @@ on:
   push:
     branches: [ main ]
     paths-ignore:
-      - 'main.pdf'
+      - 'Formulario_Tercer_Parcial_Calculo_I.pdf'
   pull_request:
     branches: [ main ]
 
@@ -27,12 +27,12 @@ jobs:
         if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4
         with:
-          name: Formulario_Tercer_Parcial_Calculo_I
+          name: formulario-calculo1-pdf
           path: Formulario_Tercer_Parcial_Calculo_I.pdf
 
-      - name: Guardar Formulario_Tercer_Parcial_Calculo_I.pdf en el repositorio (en main)
+      - name: Guardar PDF en el repositorio (en main)
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "docs: actualizar main.pdf compilado"
+          commit_message: "docs: actualizar Formulario_Tercer_Parcial_Calculo_I.pdf"
           file_pattern: Formulario_Tercer_Parcial_Calculo_I.pdf
