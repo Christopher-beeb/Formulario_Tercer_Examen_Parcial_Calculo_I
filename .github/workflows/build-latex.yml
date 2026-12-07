@@ -11,6 +11,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: build-latex-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build_latex:
     runs-on: ubuntu-latest
@@ -36,3 +40,4 @@ jobs:
         with:
           commit_message: "docs: actualizar Formulario_Tercer_Parcial_Calculo_I.pdf"
           file_pattern: Formulario_Tercer_Parcial_Calculo_I.pdf
+          pull_options: --rebase
