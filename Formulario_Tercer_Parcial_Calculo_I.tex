@@ -209,97 +209,16 @@
 % Usa \section*{...}; el título permanecerá junto al primer enunciado.
 % El texto entre corchetes en cada ambiente es un título opcional.
 % Las etiquetas de \label{...} deben ser distintas para cada resultado.
-
-\section*{Tema 1. Definiciones y notación}
-
-\begin{defi}[Nombre del concepto]
-  Escribe aquí una definición. Precisa el conjunto en el que se trabaja,
-  las hipótesis necesarias y el significado de los símbolos que introduces.
-\end{defi}
-
-\begin{nota}[Símbolos y convenciones]
-  Presenta aquí la notación que utilizarás. Por ejemplo,
-  \(\N\), \(\Z\), \(\R\) y \(\C\) están disponibles como comandos.
-  Para los productos, utiliza \(a\cdot b\).
-\end{nota}
-
-\begin{defi}[Segundo concepto]
-  Añade otra definición cuando sea necesario. Su número continúa
-  la secuencia de definiciones, independientemente de las otras clases.
-\end{defi}
-
-\section*{Tema 2. Resultados fundamentales}
-
-\begin{teo}[Nombre del teorema]\label{teo:modelo}
-  Enuncia el resultado con sus hipótesis completas. Distingue
-  claramente los supuestos de la conclusión y escribe los cuantificadores
-  que correspondan.
-\end{teo}
-
-\begin{prop}[Nombre de la proposición]
-  Escribe aquí una proposición. Cada clase de enunciado tiene
-  un contador independiente y continuo en todo el formulario.
-\end{prop}
-
-\begin{props}[Nombre de las propiedades]
-  Cuando varias propiedades comparten hipótesis, puedes presentarlas así:
-  \begin{enumerate}
-    \item Primera propiedad.
-    \item Segunda propiedad.
-  \end{enumerate}
-\end{props}
-
-\begin{coro}[Nombre de la consecuencia]
-  Enuncia una consecuencia de un resultado anterior y precisa
-  las hipótesis adicionales que se requieran.
-  % Para citar el resultado de muestra, usa: Teorema~\ref{teo:modelo}.
-\end{coro}
-
+\input{Temas/Tema1}
+\input{Temas/Tema2}
+ 
 % SALTO DE MUESTRA A LA SEGUNDA COLUMNA.
 % En el modo twocolumn, \newpage avanza a la siguiente columna.
 % Borra este salto si prefieres que el contenido fluya automáticamente.
-% Usa \clearpage cuando quieras comenzar otra página horizontal.
 \newpage
 
-\section*{Tema 3. Ejemplos y observaciones}
-
-\begin{ej}[Cálculos alineados]
-  Sean \(a,b\in\R\). Este bloque muestra cómo escribir una
-  sucesión de igualdades con el ambiente \emph{align*}:
-  \begin{align*}
-    (a+b)^2
-      &=(a+b)\cdot(a+b)\\
-      &=a^2+2\cdot a\cdot b+b^2.
-  \end{align*}
-\end{ej}
-
-\begin{dem}
-  Escribe aquí la justificación cuando decidas incluirla.
-  Este ambiente no se numera. Utiliza las definiciones, hipótesis
-  y resultados que correspondan.
-\end{dem}
-
-\begin{obs}[Nombre de la observación]
-  Añade una aclaración, un caso particular o una precisión
-  sobre los resultados anteriores.
-\end{obs}
-
-\section*{Otros ambientes disponibles}
-
-\begin{axioma}[Nombre del axioma]
-  Enuncia aquí un axioma cuando el tema lo requiera.
-  Este ambiente se conserva sin numeración, como en el modelo final.
-\end{axioma}
-
-\begin{lema}[Nombre del lema]
-  Escribe aquí un resultado auxiliar que se utilizará
-  para establecer otro resultado.
-\end{lema}
-
-\begin{resultado}[Nombre del resultado]
-  Utiliza este ambiente para un resultado que prefieras
-  presentar bajo esta denominación.
-\end{resultado}
+\input{Temas/Tema3}
+\input{Temas/Otros_Temas}
 
 % GUÍA DE AMBIENTES: CÓDIGO PARA CONSULTAR Y COPIAR.
 %
