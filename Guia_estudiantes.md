@@ -1,4 +1,4 @@
-# Formulario Colaborativo — Tercer Parcial de Cálculo I
+# Formulario Tercer Examen Parcial de Cálculo I
 
 Este repositorio contiene el código fuente en LaTeX del **Formulario Oficial para el Tercer Parcial de Cálculo I**. Este documento será construido de manera colaborativa por todo el grupo y será el **único material de consulta impreso permitido durante el examen**.
 
@@ -10,7 +10,7 @@ Este repositorio contiene el código fuente en LaTeX del **Formulario Oficial pa
 
 2. **Tu código debe compilar sin errores:** Cada vez que envíes una propuesta, GitHub compilará automáticamente el documento en LaTeX. Si aparece una cruz roja (`❌`), revisa tus llaves `{ }`, entornos o comandos antes de pedir revisión.
 
-3. **Respeta el estilo matemático y las macros del curso:** Mantén la uniformidad tipográfica del documento al redactar tus resultados.
+3. **Respeta el estilo matemático y la notación del curso:** Mantén la uniformidad tipográfica del documento al redactar tus resultados.
 
 ## 2. Convenciones de estilo y código LaTeX
 
@@ -32,9 +32,7 @@ Utiliza preferentemente los entornos ya definidos en el preámbulo del documento
 
 > **Nota sobre nuevos entornos:** Si el resultado que te fue asignado requiere un ambiente distinto que aún no exista en el preámbulo (por ejemplo, para enunciar un **Axioma**, **Lema** o **Ejemplo**), puedes definirlo en el preámbulo siguiendo exactamente la misma estructura visual y estilo de los entornos existentes.
 
-### B. Macros y notación obligatoria
-
-* **Conjuntos numéricos:** Usa `\R` para $\mathbb{R}$ y `\N` para $\mathbb{N}$.
+### B. Notación obligatoria
 
 * **Vecindad agujereada:** Usa `\vecper{r}{a}` para denotar la vecindad reducida de radio $r>0$ centrada en $a$.
 
@@ -44,7 +42,7 @@ Utiliza preferentemente los entornos ya definidos en el preámbulo del documento
 
   * Usa `\displaystyle` antes de los límites escritos dentro de un párrafo (por ejemplo: `\(\displaystyle\lim_{x\to a}f(x)=L\)`).
 
-* **Fórmulas matemáticas:** Usa `\( ... \)` para matemáticas en línea y `\[ ... \]` para ecuaciones centradas. Evita el uso de `$ ... $` y `$$ ... $$`.
+* **Fórmulas matemáticas:** Es recomendable utilizar `\( ... \)` para matemáticas en línea y `\[ ... \]` para ecuaciones centradas. En la medida de lo posible evita el uso de `$ ... $` y `$$ ... $$`.
 
 ### C. Redacción matemática
 
