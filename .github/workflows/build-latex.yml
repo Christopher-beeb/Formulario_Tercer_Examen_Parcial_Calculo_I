@@ -30,9 +30,9 @@ jobs:
           name: Formulario_Tercer_Parcial_Calculo_I
           path: Formulario_Tercer_Parcial_Calculo_I.pdf
 
-      - name: Guardar main.pdf en el repositorio (en main)
+      - name: Guardar Formulario_Tercer_Parcial_Calculo_I.pdf en el repositorio (en main)
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "docs: actualizar main.pdf compilado"
-          file_pattern: main.pdf
+          file_pattern: Formulario_Tercer_Parcial_Calculo_I.pdf
