@@ -3,8 +3,13 @@ name: Compilar Formulario LaTeX
 on:
   push:
     branches: [ main ]
+    paths-ignore:
+      - 'main.pdf'
   pull_request:
     branches: [ main ]
+
+permissions:
+  contents: write
 
 jobs:
   build_latex:
@@ -18,8 +23,16 @@ jobs:
         with:
           root_file: Formulario_Tercer_Parcial_Calculo_I.tex
 
-      - name: Subir PDF generado como artefacto
+      - name: Subir PDF como artefacto (en Pull Requests)
+        if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4
         with:
-          name: formulario-calculo1-pdf
-          path: main.pdf
+          name: Formulario_Tercer_Parcial_Calculo_I
+          path: Formulario_Tercer_Parcial_Calculo_I.pdf
+
+      - name: Guardar main.pdf en el repositorio (en main)
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "docs: actualizar main.pdf compilado"
+          file_pattern: main.pdf
