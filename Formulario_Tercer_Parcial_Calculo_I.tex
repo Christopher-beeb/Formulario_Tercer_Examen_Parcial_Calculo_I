@@ -1,0 +1,341 @@
+\documentclass[oneside,landscape,letterpaper,twocolumn,final,11pt]{book}
+
+% PLANTILLA PARA FORMULARIOS
+% Basada en la versión final proporcionada por el profesor el 7 de diciembre de 2026.
+%
+% USO RÁPIDO
+% 1. Guarda una copia de este archivo con el nombre del nuevo formulario.
+% 2. Modifica los tres datos del bloque siguiente.
+% 3. Sustituye los bloques de muestra del apartado CONTENIDO.
+% 4. Compila dos veces con pdfLaTeX para actualizar el total de páginas.
+%
+% Impresión: papel carta, orientación horizontal, doble cara y borde corto.
+% Cada columna recibe un número propio: 1-2, 3-4, 5-6, ...
+% El pie central conserva la cuenta de páginas horizontales del PDF.
+%
+% DATOS DEL FORMULARIO: EDITA AQUÍ.
+\newcommand{\NombreCurso}{Nombre de la asignatura}
+% El título se muestra si activas el encabezado opcional más abajo.
+\newcommand{\TituloFormulario}{Formulario de repaso}
+\newcommand{\NombreProfesor}{Mtro. Pablo Jorge Hernández Hernández}
+
+% FORMATO GENERAL CONSERVADO DE LA VERSIÓN FINAL.
+% Documento independiente: compilar dos veces con pdfLaTeX.
+\usepackage[top=1.2cm,bottom=1cm,left=1.2cm,right=1.2cm,
+  headheight=15pt,headsep=5pt,footskip=0.6cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{spanish.ldf}{
+  \usepackage[spanish,es-nodecimaldot,es-lcroman]{babel}
+}{
+  \usepackage{babel}
+  \babelprovide[main,import]{spanish}
+}
+\usepackage{amsmath,amsthm}
+% Math Design proporciona los símbolos matemáticos y la familia Charter.
+\usepackage[bitstream-charter]{mathdesign}
+\usepackage[normalem]{ulem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{enumitem}
+\usepackage{etoolbox}
+\usepackage{titlesec}
+
+% COLUMNAS, TEXTO Y ESPACIADO.
+\setlength{\columnsep}{0.7cm}
+\setlength{\columnseprule}{0.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.10}
+% Longitud que controla la separación entre dos enunciados consecutivos.
+\newlength{\espacioEntreAmbientes}
+\setlength{\espacioEntreAmbientes}{8pt}
+\newlength{\parskipDelFormulario}
+\frenchspacing
+\sloppy
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}%
+  \setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}%
+  \setlength{\abovedisplayshortskip}{6pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{6pt plus 1pt}%
+}
+
+% INCISOS EN NÚMEROS ROMANOS: (i), (ii), (iii), ...
+\setlist[enumerate]{label=(\roman*),leftmargin=1.6em,
+  itemsep=3pt,topsep=4pt,parsep=0pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=3pt,topsep=4pt,parsep=0pt}
+
+% ENCABEZADOS Y PIE DE PÁGINA.
+\definecolor{gris}{gray}{0.45}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername\ \thechapter.\ #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{#1}}
+
+
+% NUMERACIÓN POR COLUMNAS PARA DOBLAR LAS HOJAS.
+% Cada página horizontal contiene dos columnas:
+% página 1 del PDF -> 1 y 2; página 2 -> 3 y 4; etc.
+\newcommand{\numeroColumnaIzquierda}{%
+    \number\numexpr2*\value{page}-1\relax}
+\newcommand{\numeroColumnaDerecha}{%
+    \number\numexpr2*\value{page}\relax}
+\newcommand{\numeracionPorColumnas}{%
+  \fancyhead[L]{\color{gris} \numeroColumnaIzquierda}%
+  \fancyhead[C]{}%
+  \fancyhead[R]{\color{gris} \numeroColumnaDerecha}%
+}
+
+% Un título opcional se coloca al centro y conserva los dos números.
+\newcommand{\restauraCabecera}{%
+  \numeracionPorColumnas
+  \fancyhead[C]{{\slshape Sección \rightmark}}%
+}
+\newcommand{\cabeceraEspecialsuper}[1]{%
+  \numeracionPorColumnas
+  \fancyhead[C]{{\slshape #1}}%
+}
+\numeracionPorColumnas
+% Descomenta la siguiente línea si deseas un título en el encabezado.
+% \cabeceraEspecialsuper{\TituloFormulario}
+
+\fancyfoot[L]{\color{gris}\footnotesize \NombreProfesor}
+\fancyfoot[R]{\color{gris}\footnotesize \NombreCurso}
+% Esta cuenta corresponde a las páginas horizontales del PDF.
+\fancyfoot[C]{\color{gris}\footnotesize \thepage/\pageref{LastPage}}
+\renewcommand{\footrule}{{\color{gris}\hrule width\headwidth height\footrulewidth}}
+
+\renewcommand{\headrule}{{\color{gris}\hrule width\headwidth height\headrulewidth}}
+
+% SECCIONES CENTRADAS, EN VERSALITAS Y CON DOBLE LÍNEA.
+\titleformat{\section}[block]
+  {\centering\large\bfseries\scshape}{}{0pt}{}
+  [\vspace{1pt}\hrule height0.35pt\vspace{1pt}\hrule height0.35pt]
+\titlespacing*{\section}{0pt}{2ex plus0.3ex}{1.2ex}
+% El título de una sección permanece junto a su primer enunciado.
+\let\seccionOriginal\section
+\newcommand{\seccionPendiente}{}
+\newcommand{\guardarSeccion}[1]{\par\gdef\seccionPendiente{#1}}
+\makeatletter
+\patchcmd{\@outputdblcol}
+  {\normalcolor\vrule}
+  {\color{gris}\vrule}
+  {}
+  {\PackageWarning{PlantillaFormulario}{No se pudo colorear la linea central}}
+\renewcommand{\section}{\@ifstar{\guardarSeccion}{\seccionOriginal}}
+\makeatother
+\newcommand{\imprimirSeccion}{%
+  \ifdefempty{\seccionPendiente}{}{%
+    \seccionOriginal*{\seccionPendiente}%
+    \gdef\seccionPendiente{}%
+  }%
+}
+
+% AMBIENTES Y CONTADORES.
+\theoremstyle{definition}
+% Cada clase tiene su propio contador, continuo en todo el formulario.
+\newtheorem{teo}{\uwave{Teorema}}
+\newtheorem{defi}{\uuline{Def\mbox{}inici\'on}}
+\newtheorem{prob}{\uwave{Problema}}
+\newtheorem{preg}{\uwave{Pregunta}}
+\newtheorem{props}{\uwave{Propiedades}}
+\newtheorem{ej}{\underline{Ejemplo}}
+\newtheorem{ejs}[ej]{\underline{Ejemplos}}
+\newtheorem{coro}{\uwave{Corolario}}
+\newtheorem{obs}{\underline{Observaci\'on}}
+\newtheorem{nota}{\uwave{Notaci\'on}}
+\newtheorem{obss}[obs]{\texttt{\bfseries Observaciones}}
+\newtheorem{afi}{Afirmaci\'on}
+\newtheorem{prop}{\uwave{Proposici\'on}}
+% Las demostraciones no forman parte de la numeración de resultados.
+\newtheorem*{dem}{Demostraci\'on}
+
+% Los nombres equivalentes comparten el contador de su clase.
+\newtheorem{teorema}[teo]{\uwave{Teorema}}
+\newtheorem{definicion}[defi]{\uuline{Def\mbox{}inici\'on}}
+\newtheorem{problema}[prob]{\uwave{Problema}}
+\newtheorem{lema}{\uwave{Lema}}
+\newtheorem{pregunta}[preg]{\uwave{Pregunta}}
+\newtheorem{ejemplo}[ej]{\underline{Ejemplo}}
+\newtheorem{ejemplos}[ej]{\underline{Ejemplos}}
+\newtheorem{corolario}[coro]{\uwave{Corolario}}
+\newtheorem{observacion}[obs]{\underline{Observaci\'on}}
+\newtheorem{notacion}[nota]{\uwave{Notaci\'on}}
+\newtheorem{observaciones}[obs]{\texttt{\bfseries Observaciones}}
+\newtheorem{afirmacion}[afi]{Afirmaci\'on}
+\newtheorem{resultado}{Resultado}
+\newtheorem{proposicion}[prop]{\uwave{Proposici\'on}}
+\newtheorem*{demostracion}{Demostraci\'on}
+\newtheorem{idea}{Idea}
+% Los axiomas conservan el formato sin número del modelo final.
+% Su nombre específico se indica con un título opcional.
+\newtheorem*{axioma}{\uwave{Axioma}}
+
+% Cada enunciado se conserva completo dentro de una columna.
+% Usa bloques breves para que cada enunciado quepa en una columna.
+% Las demostraciones se escriben después de cerrar el resultado.
+\newcommand{\mantenerEnunciado}[1]{%
+  \BeforeBeginEnvironment{#1}{%
+    \par\addvspace{\espacioEntreAmbientes}%
+    \setlength{\parskipDelFormulario}{\parskip}%
+    \noindent\begin{minipage}{\linewidth}%
+    \setlength{\parskip}{\parskipDelFormulario}%
+    \imprimirSeccion}%
+  \AfterEndEnvironment{#1}{\end{minipage}\par\penalty0}%
+}
+\forcsvlist{\mantenerEnunciado}{defi,teo,prop,props,coro,obs,nota,axioma,ej,ejs,prob,preg,obss,afi,definicion,teorema,proposicion,corolario,observacion,notacion,ejemplo,ejemplos,lema,resultado,problema,pregunta,observaciones,afirmacion,idea}
+
+% NOTACIÓN BÁSICA CONSERVADA.
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\vecper}[2]{\widehat{B}_{#1}(#2)}
+
+\begin{document}
+
+% CONTENIDO: SUSTITUYE LOS BLOQUES DE MUESTRA.
+% Usa \section*{...}; el título permanecerá junto al primer enunciado.
+% El texto entre corchetes en cada ambiente es un título opcional.
+% Las etiquetas de \label{...} deben ser distintas para cada resultado.
+
+\section*{Tema 1. Definiciones y notación}
+
+\begin{defi}[Nombre del concepto]
+  Escribe aquí una definición. Precisa el conjunto en el que se trabaja,
+  las hipótesis necesarias y el significado de los símbolos que introduces.
+\end{defi}
+
+\begin{nota}[Símbolos y convenciones]
+  Presenta aquí la notación que utilizarás. Por ejemplo,
+  \(\N\), \(\Z\), \(\R\) y \(\C\) están disponibles como comandos.
+  Para los productos, utiliza \(a\cdot b\).
+\end{nota}
+
+\begin{defi}[Segundo concepto]
+  Añade otra definición cuando sea necesario. Su número continúa
+  la secuencia de definiciones, independientemente de las otras clases.
+\end{defi}
+
+\section*{Tema 2. Resultados fundamentales}
+
+\begin{teo}[Nombre del teorema]\label{teo:modelo}
+  Enuncia el resultado con sus hipótesis completas. Distingue
+  claramente los supuestos de la conclusión y escribe los cuantificadores
+  que correspondan.
+\end{teo}
+
+\begin{prop}[Nombre de la proposición]
+  Escribe aquí una proposición. Cada clase de enunciado tiene
+  un contador independiente y continuo en todo el formulario.
+\end{prop}
+
+\begin{props}[Nombre de las propiedades]
+  Cuando varias propiedades comparten hipótesis, puedes presentarlas así:
+  \begin{enumerate}
+    \item Primera propiedad.
+    \item Segunda propiedad.
+  \end{enumerate}
+\end{props}
+
+\begin{coro}[Nombre de la consecuencia]
+  Enuncia una consecuencia de un resultado anterior y precisa
+  las hipótesis adicionales que se requieran.
+  % Para citar el resultado de muestra, usa: Teorema~\ref{teo:modelo}.
+\end{coro}
+
+% SALTO DE MUESTRA A LA SEGUNDA COLUMNA.
+% En el modo twocolumn, \newpage avanza a la siguiente columna.
+% Borra este salto si prefieres que el contenido fluya automáticamente.
+% Usa \clearpage cuando quieras comenzar otra página horizontal.
+\newpage
+
+\section*{Tema 3. Ejemplos y observaciones}
+
+\begin{ej}[Cálculos alineados]
+  Sean \(a,b\in\R\). Este bloque muestra cómo escribir una
+  sucesión de igualdades con el ambiente \emph{align*}:
+  \begin{align*}
+    (a+b)^2
+      &=(a+b)\cdot(a+b)\\
+      &=a^2+2\cdot a\cdot b+b^2.
+  \end{align*}
+\end{ej}
+
+\begin{dem}
+  Escribe aquí la justificación cuando decidas incluirla.
+  Este ambiente no se numera. Utiliza las definiciones, hipótesis
+  y resultados que correspondan.
+\end{dem}
+
+\begin{obs}[Nombre de la observación]
+  Añade una aclaración, un caso particular o una precisión
+  sobre los resultados anteriores.
+\end{obs}
+
+\section*{Otros ambientes disponibles}
+
+\begin{axioma}[Nombre del axioma]
+  Enuncia aquí un axioma cuando el tema lo requiera.
+  Este ambiente se conserva sin numeración, como en el modelo final.
+\end{axioma}
+
+\begin{lema}[Nombre del lema]
+  Escribe aquí un resultado auxiliar que se utilizará
+  para establecer otro resultado.
+\end{lema}
+
+\begin{resultado}[Nombre del resultado]
+  Utiliza este ambiente para un resultado que prefieras
+  presentar bajo esta denominación.
+\end{resultado}
+
+% GUÍA DE AMBIENTES: CÓDIGO PARA CONSULTAR Y COPIAR.
+%
+% Nombres cortos y completos que comparten el contador de su clase:
+%   defi / definicion          teo / teorema
+%   prop / proposicion        coro / corolario
+%   obs / observacion         nota / notacion
+%   ej / ejemplo / ejs / ejemplos
+%   prob / problema           preg / pregunta
+%   afi / afirmacion          obss / observaciones
+%
+% Otras clases: props, lema, resultado e idea.
+% Sin número: axioma, dem y demostracion.
+%
+% Los contadores no se reinician al cambiar de tema.
+% No escribas a mano los números de los ambientes ni de las columnas.
+%
+% \begin{prob}[Nombre del problema]
+%   Enunciado del problema.
+% \end{prob}
+%
+% \begin{preg}[Nombre de la pregunta]
+%   Enunciado de la pregunta.
+% \end{preg}
+%
+% \begin{afi}
+%   Enunciado de la afirmación.
+% \end{afi}
+%
+% \begin{ejs}
+%   \begin{enumerate}
+%     \item Primer ejemplo.
+%     \item Segundo ejemplo.
+%   \end{enumerate}
+% \end{ejs}
+%
+% \begin{idea}
+%   Explicación breve de una idea.
+% \end{idea}
+
+\end{document}
