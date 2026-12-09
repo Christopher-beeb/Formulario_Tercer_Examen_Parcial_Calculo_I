@@ -2,8 +2,33 @@
 \section*{Continuidad}
 
 \begin{defi}[Función continua]
-  
+Sea $A \subseteq \mathbb{R}$ un subconjunto no vacío, $f: A \to \mathbb{R}$ una función y $a \in A$. Se dice que $f$ es \textbf{continua en $a$} si:
+\[
+    \forall \varepsilon > 0, \ \exists \delta > 0 \ \text{tal que} \ \forall x \in A, \ |x - a| < \delta \implies |f(x) - f(a)| < \varepsilon.
+\]
+
+\textit{i.e.}, $f$ es continua en $a$ cuando se cumplen las siguientes tres condiciones:
+\begin{enumerate}
+    \item $\lim_{x \to a} f(x)$ existe.
+    \item $f$ está definida en $a$ (es decir, $f(a)$ existe).
+    \item $\lim_{x \to a} f(x) = f(a)$.
+\end{enumerate}  
 \end{defi}
+
+\begin{teo}
+     Sean $f$ y $g$ funciones definidas en una vecindad $V_\delta(a)$ de un punto $a \in \mathbb{R}$ y $c \in \mathbb{R}$ una constante. Si $f$ y $g$ son continuas en $a$, entonces:
+\begin{enumerate}
+    \item $\alpha \in \mathbb{R}$, entonces $\alpha f$ es continua en $a$.
+    \item $f \pm g$ es continua en $a$.
+    \item $f \cdot g$ es continua en $a$.
+    \item si $g(a) \neq 0$, entonces %f $\frac{1}{g}$ es continua en $a$.
+    \item si $g(a) \neq 0$, $\dfrac{f}{g}$ es continua en $a$.
+    \item $|f|$ es continua en $a$.
+    \item Si $f(x) > 0$ y $f(a) > 0$, en alguna vecindad de $a$, entonces $\sqrt{f}$ es continua en $a$.
+    
+\end{enumerate}
+
+\end{teo}
 
 \begin{nota}[Símbolos y convenciones]
   Presenta aquí la notación que utilizarás. Por ejemplo,
@@ -15,3 +40,5 @@
   Añade otra definición cuando sea necesario. Su número continúa
   la secuencia de definiciones, independientemente de las otras clases.
 \end{defi}
+
+   
